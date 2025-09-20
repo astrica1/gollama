@@ -58,7 +58,7 @@ func main() {
 	fmt.Println("✅ OllamaError - Custom error handling")
 
 	fmt.Println("\n=== Example Usage ===")
-	
+
 	// Example embedding request (would fail without server, but shows structure)
 	embeddingReq := &gollama.EmbeddingRequest{
 		Model:  "llama2",

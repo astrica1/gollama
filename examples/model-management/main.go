@@ -32,11 +32,11 @@ func main() {
 
 	if len(models.Models) == 0 {
 		fmt.Println("No models found. You might need to pull a model first.")
-		
+
 		// Example of pulling a model
 		fmt.Println("\n=== Pulling a Model (llama2:latest) ===")
 		fmt.Println("This will download the model if it's not already available...")
-		
+
 		err = client.Pull(ctx, "llama2:latest", func(progress gollama.PullProgress) {
 			if progress.Total > 0 {
 				percent := float64(progress.Completed) / float64(progress.Total) * 100
@@ -45,14 +45,14 @@ func main() {
 				fmt.Printf("Status: %s\n", progress.Status)
 			}
 		})
-		
+
 		if err != nil {
 			log.Printf("Failed to pull model: %v", err)
 			return
 		}
-		
+
 		fmt.Println("Model pulled successfully!")
-		
+
 		// List models again after pulling
 		models, err = client.List(ctx)
 		if err != nil {
@@ -79,7 +79,7 @@ func main() {
 	if len(models.Models) > 0 {
 		modelName := models.Models[0].Name
 		fmt.Printf("=== Showing Details for Model: %s ===\n", modelName)
-		
+
 		modelDetails, err := client.Show(ctx, modelName)
 		if err != nil {
 			log.Printf("Failed to show model details: %v", err)
@@ -102,13 +102,13 @@ func main() {
 		// Example of copying a model
 		copyName := modelName + "-backup"
 		fmt.Printf("\n=== Copying Model: %s -> %s ===\n", modelName, copyName)
-		
+
 		err = client.Copy(ctx, modelName, copyName)
 		if err != nil {
 			log.Printf("Failed to copy model: %v", err)
 		} else {
 			fmt.Printf("Successfully copied %s to %s\n", modelName, copyName)
-			
+
 			// List models again to show the copy
 			fmt.Println("\n=== Updated Model List ===")
 			updatedModels, err := client.List(ctx)
@@ -119,7 +119,7 @@ func main() {
 					fmt.Printf("%d. %s (%.2f GB)\n", i+1, model.Name, float64(model.Size)/(1024*1024*1024))
 				}
 			}
-			
+
 			// Clean up: delete the copied model
 			fmt.Printf("\n=== Cleaning Up: Deleting %s ===\n", copyName)
 			err = client.Delete(ctx, copyName)

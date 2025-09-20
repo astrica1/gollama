@@ -8,17 +8,17 @@
 //
 // Create a new client (defaults to http://localhost:11434):
 //
-//   client, err := gollama.NewClient()
-//   if err != nil {
-//       log.Fatal(err)
-//   }
+//	client, err := gollama.NewClient()
+//	if err != nil {
+//	    log.Fatal(err)
+//	}
 //
 // Or create a client with custom host:
 //
-//   client, err = gollama.NewClient("http://your-ollama-server:11434")
-//   if err != nil {
-//       log.Fatal(err)
-//   }
+//	client, err = gollama.NewClient("http://your-ollama-server:11434")
+//	if err != nil {
+//	    log.Fatal(err)
+//	}
 //
 // # Complete API Coverage
 //
@@ -109,7 +109,7 @@
 //
 //	if err != nil {
 //		if ollamaErr, ok := err.(*gollama.OllamaError); ok {
-//			fmt.Printf("Ollama API error (status %d): %s\n", 
+//			fmt.Printf("Ollama API error (status %d): %s\n",
 //				ollamaErr.StatusCode, ollamaErr.Message)
 //		}
 //	}

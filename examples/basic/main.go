@@ -28,21 +28,21 @@ func main() {
 	// Example of model management operations (these would work with a running Ollama server)
 	fmt.Println("\n--- Model Management API Examples ---")
 	fmt.Println("Note: These examples require a running Ollama server")
-	
+
 	// Example: List models
 	fmt.Println("\n1. Listing models:")
 	fmt.Println("   ctx := context.Background()")
 	fmt.Println("   models, err := client.List(ctx)")
 	fmt.Println("   if err != nil { /* handle error */ }")
 	fmt.Println("   for _, model := range models.Models {")
-	fmt.Println("       fmt.Printf(\"Model: %s, Size: %d\\n\", model.Name, model.Size)")
+	fmt.Printf("%s\n", "       fmt.Printf(\"Model: %s, Size: %d\\n\", model.Name, model.Size)")
 	fmt.Println("   }")
 
 	// Example: Show model details
 	fmt.Println("\n2. Showing model details:")
 	fmt.Println("   model, err := client.Show(ctx, \"llama2\")")
 	fmt.Println("   if err != nil { /* handle error */ }")
-	fmt.Println("   fmt.Printf(\"Model: %s, Family: %s\\n\", model.Name, model.Details.Family)")
+	fmt.Printf("%s\n", "   fmt.Printf(\"Model: %s, Family: %s\\n\", model.Name, model.Details.Family)")
 
 	// Example: Copy a model
 	fmt.Println("\n3. Copying a model:")
@@ -54,9 +54,9 @@ func main() {
 	fmt.Println("   err := client.Pull(ctx, \"llama2\", func(progress gollama.PullProgress) {")
 	fmt.Println("       if progress.Total > 0 {")
 	fmt.Println("           percent := float64(progress.Completed) / float64(progress.Total) * 100")
-	fmt.Println("           fmt.Printf(\"Progress: %.1f%% (%s)\\n\", percent, progress.Status)")
+	fmt.Printf("%s\n", "           fmt.Printf(\"Progress: %.1f%% (%s)\\n\", percent, progress.Status)")
 	fmt.Println("       } else {")
-	fmt.Println("           fmt.Printf(\"Status: %s\\n\", progress.Status)")
+	fmt.Printf("%s\n", "           fmt.Printf(\"Status: %s\\n\", progress.Status)")
 	fmt.Println("       }")
 	fmt.Println("   })")
 
@@ -67,7 +67,7 @@ func main() {
 
 	// Example of data structures that will be used with the API
 	fmt.Println("\n--- Data Structure Examples ---")
-	
+
 	// Chat message example
 	message := gollama.Message{
 		Role:    "user",
