@@ -3,6 +3,8 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/astrica1/gollama.svg)](https://pkg.go.dev/github.com/astrica1/gollama)
 ![Go Version](https://img.shields.io/badge/go-1.21+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
+![CI](https://github.com/astrical/gollama/actions/workflows/main.yml/badge.svg)
+
 
 Gollama is a robust, idiomatic Go client library for the [Ollama](https://ollama.ai/) API. It provides complete, type-safe access to all Ollama endpoints, including model management, text generation, chat, embeddings, and process status.
 
