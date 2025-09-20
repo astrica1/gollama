@@ -62,9 +62,9 @@ func main() {
 	err = client.GenerateStream(ctx, streamReq, func(resp *gollama.GenerateResponse) {
 		fmt.Print(resp.Response) // Print each chunk as it arrives
 		fullText.WriteString(resp.Response)
-		
+
 		if resp.Done {
-			fmt.Printf("\n[Generation complete - Total duration: %.2f seconds]\n", 
+			fmt.Printf("\n[Generation complete - Total duration: %.2f seconds]\n",
 				float64(resp.TotalDuration)/1e9)
 		}
 	})
@@ -95,7 +95,7 @@ func main() {
 
 	// Example 4: Multi-turn chat with streaming
 	fmt.Println("\n--- 4. Multi-turn Chat Conversation (Streaming) ---")
-	
+
 	// Simulate a conversation history
 	conversation := []gollama.Message{
 		{Role: "user", Content: "What is machine learning?"},
@@ -114,12 +114,12 @@ func main() {
 
 	fmt.Println("User: Can you give me a simple example?")
 	fmt.Print("Assistant: ")
-	
+
 	var chatFullText strings.Builder
 	err = client.ChatStream(ctx, multiChatReq, func(resp *gollama.ChatResponse) {
 		fmt.Print(resp.Message.Content) // Print each chunk as it arrives
 		chatFullText.WriteString(resp.Message.Content)
-		
+
 		if resp.Done {
 			fmt.Printf("\n[Chat complete]\n")
 		}
@@ -136,10 +136,10 @@ func main() {
 		Model:  "llama2",
 		Prompt: "List 3 benefits of renewable energy:",
 		Options: map[string]interface{}{
-			"temperature":     0.5,  // Lower temperature for more focused responses
-			"top_p":          0.9,   // Nucleus sampling
-			"repeat_penalty": 1.1,   // Avoid repetition
-			"seed":           42,    // For reproducible results
+			"temperature":    0.5, // Lower temperature for more focused responses
+			"top_p":          0.9, // Nucleus sampling
+			"repeat_penalty": 1.1, // Avoid repetition
+			"seed":           42,  // For reproducible results
 		},
 	}
 

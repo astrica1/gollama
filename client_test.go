@@ -304,7 +304,7 @@ func TestClientTimeout(t *testing.T) {
 
 	client, err := NewClient(slowServer.URL)
 	assertNoError(t, err)
-	
+
 	// Use context with timeout instead of HTTP client timeout
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()

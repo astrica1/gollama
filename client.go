@@ -31,8 +31,9 @@ type Client struct {
 // is given, it defaults to "http://localhost:11434".
 //
 // Examples:
-//   client, err := gollama.NewClient()                           // Uses default localhost:11434
-//   client, err := gollama.NewClient("http://192.168.1.100:11434") // Custom host
+//
+//	client, err := gollama.NewClient()                           // Uses default localhost:11434
+//	client, err := gollama.NewClient("http://192.168.1.100:11434") // Custom host
 //
 // It returns a pointer to a `Client` and an error if the client cannot be initialized.
 func NewClient(host ...string) (*Client, error) {

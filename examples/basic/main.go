@@ -28,7 +28,7 @@ func main() {
 	// Example of model management operations (these would work with a running Ollama server)
 	fmt.Println("\n--- Model Management API Examples ---")
 	fmt.Println("Note: These examples require a running Ollama server")
-	
+
 	// Example: List models
 	fmt.Println("\n1. Listing models:")
 	fmt.Println("   ctx := context.Background()")
@@ -67,7 +67,7 @@ func main() {
 
 	// Example of data structures that will be used with the API
 	fmt.Println("\n--- Data Structure Examples ---")
-	
+
 	// Chat message example
 	message := gollama.Message{
 		Role:    "user",
